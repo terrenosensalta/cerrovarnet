@@ -214,5 +214,11 @@
   </div>
 
   <script type="module" src="app.js"></script>
+  <script>
+    // Celular: tocar el cartel lo despliega o lo pliega
+    document.querySelector('.story-stage')?.addEventListener('click', (e) => {
+      if (e.target.closest('.clip')) e.currentTarget.classList.toggle('expanded');
+    });
+  </script>
 </body>
 </html>

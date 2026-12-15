@@ -4,6 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1b4332" />
+  <meta name="description" content="Mapa 3D de la Reserva Natural Cerro Varnet (Vaqueros, Salta): senderos Águila Poma, Pino Solitario y Circuito Serrano, cascada y 29 especies de flora y fauna." />
+  <meta property="og:title" content="Mapa 3D de la Reserva · Cerro Varnet" />
+  <meta property="og:description" content="Recorré la reserva en 3D: senderos, cascada y las especies de flora y fauna que la habitan. Vaqueros, Salta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cerrovarnet.com.ar/mapa/" />
+  <meta property="og:site_name" content="Cerro Varnet" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:image" content="https://cerrovarnet.com.ar/mapa/assets/compartir-mapa.jpg?v=1" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mapa 3D de la Reserva Natural Cerro Varnet con senderos y especies marcadas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://cerrovarnet.com.ar/mapa/assets/compartir-mapa.jpg?v=1" />
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
   <title>Cerro Varnet 3D — Mapa Oficial de la Reserva · Biodiversidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -261,5 +276,11 @@
   </div>
 
   <script type="module" src="app-mapa.js"></script>
+  <script>
+    // Celular: tocar el cartel lo despliega o lo pliega
+    document.querySelector('.story-stage')?.addEventListener('click', (e) => {
+      if (e.target.closest('.clip')) e.currentTarget.classList.toggle('expanded');
+    });
+  </script>
 </body>
 </html>

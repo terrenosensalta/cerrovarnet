@@ -626,8 +626,20 @@ scrubberWrap.addEventListener('pointermove', (e) => { if (state.isScrubbing) scr
 scrubberWrap.addEventListener('pointerup', () => { state.isScrubbing = false; });
 document.getElementById('sun-slider').addEventListener('input', (e) => { state.manualSun = parseFloat(e.target.value); applySunCycle(state.manualSun); });
 
+// En pantallas verticales (celular) se abre el campo de visión para que entre más mapa
+function fitCameraToScreen() {
+  const aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = aspect;
+  const BASE_FOV = 44;
+  camera.fov = aspect < 1.2
+    ? Math.min(74, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2)) * 1.2 / aspect)))
+    : BASE_FOV;
+}
+fitCameraToScreen();
+camera.updateProjectionMatrix();
+
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  fitCameraToScreen();
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });

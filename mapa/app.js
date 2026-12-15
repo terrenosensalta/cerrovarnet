@@ -1001,8 +1001,20 @@ window.addEventListener('keydown', (e) => {
 // ============================================================================
 // 12. BUCLE DE RENDERIZADO (INTERACTIVO) Y RESIZE
 // ============================================================================
+// En pantallas verticales (celular) se abre el campo de visión para que entre más mapa
+function fitCameraToScreen() {
+  const aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = aspect;
+  const BASE_FOV = 46;
+  camera.fov = aspect < 1.2
+    ? Math.min(74, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2)) * 1.2 / aspect)))
+    : BASE_FOV;
+}
+fitCameraToScreen();
+camera.updateProjectionMatrix();
+
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  fitCameraToScreen();
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });

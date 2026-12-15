@@ -1131,3 +1131,9 @@ body.hf-render-mode .interactive-only {
   .story-stage.expanded .clip::after { top: 18px; transform: rotate(45deg); }
   .story-stage.expanded .clip p { -webkit-line-clamp: unset; display: block; margin-top: 4px; }
 }
+
+/* Botón para volver a cerrovarnet.com.ar */
+.btn-home { color: var(--leaf); padding-left: 9px; }
+.btn-home svg { margin-right: -2px; }
+.btn-home + .btn { position: relative; margin-left: 7px; }
+.btn-home + .btn::before { content: ''; position: absolute; left: -6px; top: 22%; bottom: 22%; width: 1px; background: var(--line); }

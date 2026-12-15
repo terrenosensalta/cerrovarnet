@@ -172,7 +172,7 @@ const topoMaterial = new THREE.MeshStandardMaterial({
 });
 
 const texLoader = new THREE.TextureLoader();
-const satTexture = texLoader.load('assets/species/cerro_varnet.jpg');
+const satTexture = texLoader.load('assets/species/cerro_varnet.webp');
 satTexture.colorSpace = THREE.SRGBColorSpace;
 const satMaterial = new THREE.MeshStandardMaterial({
   map: satTexture,
@@ -824,7 +824,7 @@ function renderAtlasList(query = '') {
       const iucn = IUCN_INFO[s.iucn] || IUCN_INFO.NE;
       return `
         <div class="atlas-item" data-id="${s.id}">
-          <img src="${s.image}" alt="${s.commonName}" loading="lazy" />
+          <img src="${s.image.replace('species/', 'species/thumb/')}" alt="${s.commonName}" loading="lazy" width="48" height="48" />
           <div class="atlas-item-info">
             <div class="atlas-item-name">${s.commonName}</div>
             <div class="atlas-item-sci">${s.scientificName}</div>

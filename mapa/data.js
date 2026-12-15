@@ -128,7 +128,7 @@ export const SPECIES = [
     stratum: "Cumbre y cielo",
     pos: [-4, -5],
     yOffset: 10.5,
-    image: "assets/species/aguila_poma.jpg",
+    image: "assets/species/aguila_poma.webp",
     photoCredit: "Carlos Otávio Gussoni (eBird)",
     summary: "Águila crestada rara de bosques nubosos de elevaciones medias a altas. Adulto mayormente negro con pecho y vientre castaño; en vuelo muestra grandes manchas blancas en alas y base de la cola.",
     tags: ["En Peligro UICN", "Bosque nuboso", "Rapaz crestada"]
@@ -144,7 +144,7 @@ export const SPECIES = [
     stratum: "Dosel alto",
     pos: [5, -6],
     yOffset: 7.2,
-    image: "assets/species/tucan.jpg",
+    image: "assets/species/tucan.webp",
     photoCredit: "David Lang (eBird)",
     summary: "Enorme pico naranja con punta y base negras, plumaje negro con garganta y rabadilla blancas y vientre inferior rojo. Emite un llamado estridente 'wreh' que viaja largas distancias.",
     tags: ["Dispersor de semillas", "Bosques abiertos", "Pico especializado"]
@@ -160,7 +160,7 @@ export const SPECIES = [
     stratum: "Dosel medio y suelo",
     pos: [-11, -3],
     yOffset: 5.0,
-    image: "assets/species/pava_de_monte.jpg",
+    image: "assets/species/pava_de_monte.webp",
     photoCredit: "Michel Gutierrez (eBird)",
     summary: "Ave de gran tamaño con piel gutural roja y plumaje marrón oscuro con amplias manchas alares blancas. Se la observa en parejas o pequeños grupos alimentándose en árboles con frutos.",
     tags: ["Bosque montano", "Frugívora", "Canto en serie"]
@@ -176,7 +176,7 @@ export const SPECIES = [
     stratum: "Copas y bordes abiertos",
     pos: [13, 3],
     yOffset: 6.4,
-    image: "assets/species/cotorra.jpg",
+    image: "assets/species/cotorra.webp",
     photoCredit: "Ricardo A. Palonsky (eBird)",
     summary: "Nativa de Sudamérica, verde lima brillante con cara y pecho blancuzcos, pico rosado y puntas alares azules. Construye enormes nidos comunales de palos.",
     tags: ["Nidos comunales", "Bandadas", "Nativa"]
@@ -192,7 +192,7 @@ export const SPECIES = [
     stratum: "Matorrales cerca del agua",
     pos: [-8, 12],
     yOffset: 3.4,
-    image: "assets/species/reinamora.jpg",
+    image: "assets/species/reinamora.webp",
     photoCredit: "Ramiro Ramirez / G. M. Celedón (eBird)",
     summary: "Macho azul cobalto profundo y hembra marrón rojizo intenso. Vive sola o en parejas en hábitats arbolados próximos al agua, forrajeando en matorrales densos.",
     tags: ["Dimorfismo sexual", "Ribera Río La Caldera", "Matorral denso"]
@@ -208,7 +208,7 @@ export const SPECIES = [
     stratum: "Árboles de Chal Chal",
     pos: [2, 5],
     yOffset: 4.5,
-    image: "assets/species/zorzal_chalchalero.jpg",
+    image: "assets/species/zorzal_chalchalero.webp",
     photoCredit: "Luiz Moschini (eBird)",
     summary: "Pico amarillo contrastante con espalda marrón-oliva y garganta estriada. Clave en la siembra ornitológica al consumir frutos carnosos de Chal Chal (Allophylus edulis) y dispersar sus semillas.",
     tags: ["Dispersor de Chal Chal", "Pico generalista", "Siembra ornitológica"]
@@ -224,7 +224,7 @@ export const SPECIES = [
     stratum: "Ladera media",
     pos: [-14, 4],
     yOffset: 4.2,
-    image: "assets/species/zorzal_chiguanco.jpg",
+    image: "assets/species/zorzal_chiguanco.webp",
     photoCredit: "Jorge Quiroga (eBird)",
     summary: "Gris ceniza oscuro con pico amarillo brillante y ojos ámbar en las poblaciones del norte y oeste argentino. Frecuenta laderas arboladas y bordes de monte.",
     tags: ["Frugívoro / Omnívoro", "Laderas", "Pico amarillo"]
@@ -240,7 +240,7 @@ export const SPECIES = [
     stratum: "Sobre el dosel y río",
     pos: [10, 14],
     yOffset: 6.8,
-    image: "assets/species/atajacamino.jpg",
+    image: "assets/species/atajacamino.webp",
     photoCredit: "Carlos Otávio Gussoni (eBird)",
     summary: "Vuela silenciosamente sobre el dosel del bosque o el Río La Caldera al anochecer. Plumaje marrón con vientre rojizo, cola corta y pequeña mancha blanca en la garganta.",
     tags: ["Crepuscular", "Insectívoro aéreo", "Vuelo sobre río"]
@@ -256,7 +256,7 @@ export const SPECIES = [
     stratum: "Dosel medio",
     pos: [8, -11],
     yOffset: 6.0,
-    image: "assets/species/urraca.jpg",
+    image: "assets/species/urraca.webp",
     photoCredit: "Ian Thompson (eBird)",
     summary: "Llamativa urraca azul oscuro con cresta negra, ojos amarillos y nuca azul brillante. Se desplaza en bandadas grandes y ruidosas por el bosque.",
     tags: ["Bandadas ruidosas", "Bosque", "Cresta negra"]
@@ -272,7 +272,7 @@ export const SPECIES = [
     stratum: "Arbustos y claros",
     pos: [-2, 14],
     yOffset: 2.2,
-    image: "assets/species/chingolo.jpg",
+    image: "assets/species/chingolo.webp",
     photoCredit: "Francis Canto Jr (eBird)",
     summary: "Gorrión nativo de corona ligeramente crestada, cabeza contrastante en negro y gris y característico collar color herrumbre. Se alimenta en el suelo y arbustos.",
     tags: ["Suelo y arbustos", "Collar herrumbre", "Canto característico"]
@@ -288,7 +288,7 @@ export const SPECIES = [
     stratum: "Bordes abiertos",
     pos: [16, 10],
     yOffset: 3.5,
-    image: "assets/species/calandria.jpg",
+    image: "assets/species/calandria.webp",
     photoCredit: "Elizabeth Scicolone (eBird)",
     summary: "Gris-parduzca con puntas blancas en la cola, presente en claros y bordes del cerro. Destaca por su canto sumamente variable que imita a otras especies.",
     tags: ["Canto imitador", "Bordes abiertos", "Nativa"]
@@ -306,7 +306,7 @@ export const SPECIES = [
     stratum: "Sotobosque",
     pos: [6, 3],
     yOffset: 1.4,
-    image: "assets/species/pecari.jpg",
+    image: "assets/species/pecari.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "El más pequeño de los tres pecaríes, con característico collar de pelos blancos alrededor del cuello. Vive en grupos mixtos de ~10 individuos; se alimenta de raíces, frutos caídos e invertebrados.",
     tags: ["Grupos de ~10", "Activo en lluvias", "Omnívoro"]
@@ -322,7 +322,7 @@ export const SPECIES = [
     stratum: "Cuevas y terraplenes",
     pos: [12, 8],
     yOffset: 1.2,
-    image: "assets/species/cuy.jpg",
+    image: "assets/species/cuy.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Animal endémico, compacto y sin cola, de dieta herbívora basada en gramíneas. Construye galerías poco profundas en bordes de caminos y emite chillidos de alerta.",
     tags: ["Endémico", "Herbívoro", "Colonial"]
@@ -338,7 +338,7 @@ export const SPECIES = [
     stratum: "Laderas y senderos",
     pos: [-9, 6],
     yOffset: 1.4,
-    image: "assets/species/zorro.jpg",
+    image: "assets/species/zorro.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Género de cánidos autóctonos de América del Sur (siendo Lycalopex griseus el más común en la región). Cumple un rol ecológico clave como regulador de pequeños vertebrados.",
     tags: ["Autóctono", "Regulador trófico", "Cánido"]
@@ -356,7 +356,7 @@ export const SPECIES = [
     stratum: "Suelo rocoso",
     pos: [-7, 9],
     yOffset: 1.1,
-    image: "assets/species/arana_pollito.jpg",
+    image: "assets/species/arana_pollito.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Tarántula endémica y nativa de Argentina en estado Vulnerable (VU). Posee dispersión limitada, madurez sexual tardía y hembras muy longevas y sedentarias, sensibles a la pérdida de hábitat.",
     tags: ["Vulnerable UICN", "Endémica Argentina", "Longeva"]
@@ -372,7 +372,7 @@ export const SPECIES = [
     stratum: "Hojarasca y pastizal",
     pos: [-3, 10],
     yOffset: 1.0,
-    image: "assets/species/arana_lobo.jpg",
+    image: "assets/species/arana_lobo.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Castaño oscuro con diseño longitudinal en punta de flecha en el abdomen. De hábitos crepusculares o nocturnos; de interés sanitario por su veneno de acción necrótica leve.",
     tags: ["Interés sanitario", "Nocturna", "Cazadora"]
@@ -388,7 +388,7 @@ export const SPECIES = [
     stratum: "Claros soleados",
     pos: [-11, 10],
     yOffset: 2.3,
-    image: "assets/species/avispa_san_jorge.jpg",
+    image: "assets/species/avispa_san_jorge.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Avispa solitaria de gran porte y reflejos metálicos, estrechamente vinculada ecológicamente a las poblaciones locales de tarántulas del cerro.",
     tags: ["Himenóptero", "Control biológico", "Diurna"]
@@ -406,7 +406,7 @@ export const SPECIES = [
     stratum: "Dosel emergente",
     pos: [4, -1],
     yOffset: 5.5,
-    image: "assets/species/lapacho.jpg",
+    image: "assets/species/lapacho.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol emblemático de 20–30 m con corteza marrón oscura y espectacular floración rosada y morada. Cápsula cilíndrica con numerosas semillas aladas dispersadas por el viento.",
     tags: ["Casi Amenazada (NT)", "20–30 m", "Floración rosa"]
@@ -422,7 +422,7 @@ export const SPECIES = [
     stratum: "Ladera media",
     pos: [-2, -11],
     yOffset: 5.2,
-    image: "assets/species/jacaranda.jpg",
+    image: "assets/species/jacaranda.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol de 10–15 m categorizado Vulnerable (VU) por la UICN. Hojas compuestas y flores azul-violáceas en inflorescencia; fruto en cápsula leñosa con semillas aladas transparentes.",
     tags: ["Vulnerable UICN", "Flores violáceas", "Anemócora"]
@@ -438,7 +438,7 @@ export const SPECIES = [
     stratum: "Dosel superior",
     pos: [11, -5],
     yOffset: 5.0,
-    image: "assets/species/tipa.jpg",
+    image: "assets/species/tipa.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol grande de rápido crecimiento (hasta 20 m), corteza gruesa fisurada, flores amarillentas y fruto en legumbre alada tipo sámara de 4–7 cm que gira al caer con el viento.",
     tags: ["Hasta 20 m", "Fruto sámara", "Rápido crecimiento"]
@@ -454,7 +454,7 @@ export const SPECIES = [
     stratum: "Quebradas húmedas",
     pos: [-9, -10],
     yOffset: 5.0,
-    image: "assets/species/ceibo.jpg",
+    image: "assets/species/ceibo.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol espinoso de 10–20 m con troncos de hasta 1 m de diámetro y vistosos racimos colgantes de flores rojas a anaranjadas, muy visitadas por picaflores.",
     tags: ["Flores rojas", "10–20 m", "Atrae picaflores"]
@@ -470,7 +470,7 @@ export const SPECIES = [
     stratum: "Sotobosque alto",
     pos: [1, 2],
     yOffset: 4.0,
-    image: "assets/species/chal_chal.jpg",
+    image: "assets/species/chal_chal.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol nativo de corteza ferruginosa con frutos carnosos comestibles (pequeñas drupas verdes, amarillas o rojas) muy buscados por zorzales chalchaleros, acelerando la regeneración del bosque.",
     tags: ["Frutos comestibles", "Endozoocora", "Alimento de zorzales"]
@@ -486,7 +486,7 @@ export const SPECIES = [
     stratum: "Selva montana",
     pos: [-13, -8],
     yOffset: 6.0,
-    image: "assets/species/laurel.jpg",
+    image: "assets/species/laurel.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol majestuoso de 15–30 m y tronco de hasta 1,5 m de diámetro, copa amplia de follaje verde intenso y brotes rojizos. Fundamental para la regulación hídrica del cerro.",
     tags: ["15–30 m", "Protección hídrica", "Selva montana"]
@@ -502,7 +502,7 @@ export const SPECIES = [
     stratum: "Ladera media-alta",
     pos: [8, -1],
     yOffset: 5.0,
-    image: "assets/species/cebil.jpg",
+    image: "assets/species/cebil.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol de 10–25 m con característica corteza gris oscura con protuberancias cónicas. Produce vainas leñosas con 8–15 semillas castañas lisas.",
     tags: ["10–25 m", "Corteza cónica", "Autocoria"]
@@ -518,7 +518,7 @@ export const SPECIES = [
     stratum: "Quebrada húmeda",
     pos: [-5, -14],
     yOffset: 5.6,
-    image: "assets/species/horco_molle.jpg",
+    image: "assets/species/horco_molle.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Árbol de gran porte (15–30 m) de copa angosta, corteza rugosa, flores blanco-amarillentas y frutos carnosos amarillos a rojos consumidos por la avifauna.",
     tags: ["15–30 m", "Frutos para aves", "Yungas"]
@@ -536,7 +536,7 @@ export const SPECIES = [
     stratum: "Borde seco / Ladera baja",
     pos: [16, 4],
     yOffset: 2.0,
-    image: "assets/species/churqui.jpg",
+    image: "assets/species/churqui.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Arbolito caducifolio y espinoso de 2–5 m con espinas blancas y flores amarillo-doradas muy perfumadas en cabezuelas. Fruto en legumbre negra al madurar.",
     tags: ["Arbusto espinoso", "Flores doradas", "Nativo"]
@@ -552,7 +552,7 @@ export const SPECIES = [
     stratum: "Pie de monte",
     pos: [14, -9],
     yOffset: 2.4,
-    image: "assets/species/mistol.jpg",
+    image: "assets/species/mistol.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Arbolito de ramas retorcidas y espinosas con hojas coriáceas y drupas esféricas castaño-rojizas de pulpa pastosa y dulce, de alto valor cultural y ecológico.",
     tags: ["Fruto dulce", "Valor cultural", "4–9 m"]
@@ -568,7 +568,7 @@ export const SPECIES = [
     stratum: "Borde de bosque",
     pos: [-15, 0],
     yOffset: 2.6,
-    image: "assets/species/caracolillo.jpg",
+    image: "assets/species/caracolillo.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Enredadera perenne nativa de singulares flores espiraladas. Se registra junto a Uña de gato (Dolichandra unguis-cati) y Pega pega (Desmodium uncinatum).",
     tags: ["Enredadera", "Perenne", "Nativa"]
@@ -584,7 +584,7 @@ export const SPECIES = [
     stratum: "Ramas del dosel",
     pos: [-6, -1],
     yOffset: 4.8,
-    image: "assets/species/orquidea_gomesa.jpg",
+    image: "assets/species/orquidea_gomesa.webp",
     photoCredit: "Informe Cerro Varnet",
     summary: "Orquídea epífita nativa registrada sobre los troncos y ramas de los árboles del Cerro Varnet, junto a helechos epífitos (Microgramma sp.) y orquídeas terrestres (Cranichis sp.).",
     tags: ["Epífita", "Bioindicadora", "Orquídea nativa"]

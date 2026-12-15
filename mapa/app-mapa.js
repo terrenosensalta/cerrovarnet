@@ -136,7 +136,7 @@ for (let i = 0; i < posAttr.count; i++) {
 terrainGeo.computeVertexNormals();
 
 const texLoader = new THREE.TextureLoader();
-const mapTex = texLoader.load('assets/reserve_map.jpg?v=2');
+const mapTex = texLoader.load('assets/reserve_map.webp?v=3');
 mapTex.colorSpace = THREE.SRGBColorSpace;
 mapTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
@@ -560,7 +560,7 @@ function renderAtlasList(query = '') {
   const filtered = SPECIES.filter((s) => !q || s.commonName.toLowerCase().includes(q) || s.scientificName.toLowerCase().includes(q) || s.iucn.toLowerCase().includes(q));
   listEl.innerHTML = filtered.map((s) => {
     const iucn = IUCN_INFO[s.iucn] || IUCN_INFO.NE;
-    return `<div class="atlas-item" data-id="${s.id}"><img src="${s.image}" alt="${s.commonName}" loading="lazy" /><div class="atlas-item-info"><div class="atlas-item-name">${s.commonName}</div><div class="atlas-item-sci">${s.scientificName}</div></div><span class="marker-iucn" style="color:${iucn.color};background:${iucn.bg}">${iucn.short}</span></div>`;
+    return `<div class="atlas-item" data-id="${s.id}"><img src="${s.image.replace('species/', 'species/thumb/')}" alt="${s.commonName}" loading="lazy" width="48" height="48" /><div class="atlas-item-info"><div class="atlas-item-name">${s.commonName}</div><div class="atlas-item-sci">${s.scientificName}</div></div><span class="marker-iucn" style="color:${iucn.color};background:${iucn.bg}">${iucn.short}</span></div>`;
   }).join('');
   if (!q) {
     listEl.innerHTML += `<div class="atlas-extra"><div><strong>Otros arbustos:</strong> ${EXTRA_FLORA_SUMMARY.arbustos.join(' · ')}</div><div style="margin-top:6px"><strong>Herbáceas:</strong> ${EXTRA_FLORA_SUMMARY.herbaceas.join(' · ')}</div></div>`;

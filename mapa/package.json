@@ -1,0 +1,10 @@
+{
+  "name": "cerro-varnet-3d-hyperframes",
+  "version": "1.0.0",
+  "description": "Experiencia interactiva 3D con Three.js y HyperFrames basada en el Informe de Biodiversidad del Cerro Varnet (Vaqueros, Salta)",
+  "scripts": {
+    "dev": "npx serve -l 4173 .",
+    "hf:preview": "npx hyperframes preview",
+    "hf:render": "npx hyperframes render --output cerro-varnet-biodiversidad.mp4"
+  }
+}

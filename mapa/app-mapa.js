@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { REPORT_META, CHAPTERS, SPECIES, IUCN_INFO, GROUP_COLORS, EXTRA_FLORA_SUMMARY } from './data.js';
-import { MAP_DIMS, RESERVE_BOUNDARY, TRAILS, LANDMARKS } from './reserve_geo.js';
+import { REPORT_META, CHAPTERS, SPECIES, IUCN_INFO, GROUP_COLORS, EXTRA_FLORA_SUMMARY } from './data.js?v=10';
+import { MAP_DIMS, RESERVE_BOUNDARY, TRAILS, LANDMARKS } from './reserve_geo.js?v=10';
 
 const TOTAL_DURATION = REPORT_META.totalDuration;
 const FPS = REPORT_META.fps;

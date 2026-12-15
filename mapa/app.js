@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { REPORT_META, CHAPTERS, SPECIES, IUCN_INFO, GROUP_COLORS, EXTRA_FLORA_SUMMARY } from './data.js';
+import { REPORT_META, CHAPTERS, SPECIES, IUCN_INFO, GROUP_COLORS, EXTRA_FLORA_SUMMARY } from './data.js?v=10';
 
 // ============================================================================
 // 1. CONFIGURACIÓN GLOBAL Y ESTADO HYPERFRAMES

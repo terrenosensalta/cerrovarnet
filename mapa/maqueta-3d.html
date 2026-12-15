@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
+  <title>Cerro Varnet 3D — Reserva Natural Privada · Atlas de Biodiversidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- GSAP 3 para timeline determinístico compatible con HyperFrames -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Three.js ESM Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Composición raíz HyperFrames (1920x1080, 36s, determinística vía hf-seek) -->
+  <div id="root"
+       data-composition-id="cerro-varnet-biodiversidad"
+       data-start="0"
+       data-duration="36"
+       data-width="1920"
+       data-height="1080"
+       data-fps="30">
+
+    <!-- Escena Three.js sobre fondo blanco editorial -->
+    <canvas id="webgl-canvas"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Capa de etiquetas 3D proyectadas (interactivas) -->
+    <div id="markers-layer"></div>
+
+    <!-- Barra Superior estilo cerrovarnet.com.ar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19L9.5 7l4.5 7.5L17 10l4 9H3z"/>
+            <path d="M9.5 7c1.5-2 3.5-2.5 5-1.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-kicker">Reserva Natural Privada · Vaqueros, Salta</span>
+          <h1>Cerro Varnet · <em>Biodiversidad 3D</em></h1>
+        </div>
+        <span class="hf-badge">HYPERFRAMES</span>
+      </div>
+
+      <div class="controls-group interactive-only">
+        <a href="maqueta-3d.html" class="btn active" style="text-decoration:none" title="Versión A: Maqueta escultórica 3D">Maqueta 3D</a>
+        <a href="index.html" class="btn" style="text-decoration:none" title="Versión B: Mapa satelital oficial de la reserva con senderos">Mapa Reserva</a>
+        <button id="btn-atlas" class="btn" title="Abrir listado completo de especies">
+          Atlas (<span id="species-count">29</span>)
+        </button>
+        <button id="btn-mode" class="btn active" title="Alternar entre recorrido cinematográfico y exploración libre">
+          Modo Cine
+        </button>
+      </div>
+    </header>
+
+    <!-- Filtros Taxonómicos -->
+    <nav class="filter-bar interactive-only" id="filter-bar" aria-label="Filtrar especies en 3D">
+      <button class="filter-chip active" data-filter="all">Todas</button>
+      <button class="filter-chip" data-filter="aves"><span class="swatch" style="background:#0284c7"></span>Aves (11)</button>
+      <button class="filter-chip" data-filter="mamiferos"><span class="swatch" style="background:#d97706"></span>Mamíferos (3)</button>
+      <button class="filter-chip" data-filter="artropodos"><span class="swatch" style="background:#e11d48"></span>Artrópodos (3)</button>
+      <button class="filter-chip" data-filter="arboles"><span class="swatch" style="background:#2d6a4f"></span>Árboles (8)</button>
+      <button class="filter-chip" data-filter="flora_menor"><span class="swatch" style="background:#7c3aed"></span>Arbustos &amp; Flora (4)</button>
+      <button class="filter-chip" data-filter="threatened"><span class="swatch" style="background:#dc2626"></span>Amenazadas UICN</button>
+    </nav>
+
+    <!-- Clips Narrativos HyperFrames (sincronizados por data-start / data-duration) -->
+    <section class="story-stage" aria-label="Capítulos del Informe">
+      <article id="clip-intro" class="clip" data-start="0" data-duration="6" data-track-index="0">
+        <div class="clip-head">
+          <div class="eyebrow">Vaqueros · Salta · Km 1614</div>
+          <span class="clip-num">01</span>
+        </div>
+        <h2>Biodiversidad del <em>Cerro Varnet</em></h2>
+        <p>Dos jornadas de relevamiento en marzo de 2022 junto al Río La Caldera por Dra. Carolina B. Trigo y Cintia M. Carral: fauna y flora de transición entre Yungas y Monte.</p>
+        <div class="clip-stats">
+          <div class="stat-item"><span class="stat-val">50+</span><span class="stat-lbl">Taxones</span></div>
+          <div class="stat-item"><span class="stat-val">12</span><span class="stat-lbl">Aves</span></div>
+          <div class="stat-item"><span class="stat-val">13</span><span class="stat-lbl">Árboles</span></div>
+          <div class="stat-item"><span class="stat-val" style="color:#dc2626">4</span><span class="stat-lbl">En Riesgo UICN</span></div>
+        </div>
+      </article>
+
+      <article id="clip-aves" class="clip" data-start="6" data-duration="7" data-track-index="1">
+        <div class="clip-head">
+          <div class="eyebrow">Fauna · Dosel y Cumbres</div>
+          <span class="clip-num">02</span>
+        </div>
+        <h2>12 especies de <em>aves avistadas</em></h2>
+        <p>Polinizadores, frugívoros dispersores de semillas (Chal Chal) y rapaces de bosque nuboso como el <strong>Águila Poma</strong> (<em>Spizaetus isidori</em>), En Peligro (EN).</p>
+        <div class="clip-stats">
+          <div class="stat-item"><span class="stat-val" style="color:#dc2626">1 EN</span><span class="stat-lbl">Águila Poma</span></div>
+          <div class="stat-item"><span class="stat-val" style="color:#2d6a4f">10 LC</span><span class="stat-lbl">Preoc. Menor</span></div>
+          <div class="stat-item"><span class="stat-val">1000+</span><span class="stat-lbl">Aves en Arg.</span></div>
+        </div>
+      </article>
+
+      <article id="clip-mamiferos" class="clip" data-start="13" data-duration="6" data-track-index="2">
+        <div class="clip-head">
+          <div class="eyebrow">Fauna · Sotobosque y Quebradas</div>
+          <span class="clip-num">03</span>
+        </div>
+        <h2>Mamíferos nativos y <em>endémicos</em></h2>
+        <p>Grupos jerárquicos de <strong>Pecarí de collar</strong> (<em>Pecari tajacu</em>) activos al crepúsculo, colonias de <strong>Cuyes</strong> (<em>Galea musteloides</em>) y el <strong>Zorro</strong> (<em>Lycalopex</em>).</p>
+      </article>
+
+      <article id="clip-artropodos" class="clip" data-start="19" data-duration="5" data-track-index="3">
+        <div class="clip-head">
+          <div class="eyebrow">Fauna · Microhábitats Terrestres</div>
+          <span class="clip-num">04</span>
+        </div>
+        <h2>Artrópodos e <em>indicadores</em></h2>
+        <p>Presencia de la <strong>Tarántula argentina</strong> (<em>Grammostola vachoni</em>), endémica en estado Vulnerable (VU), junto a la Araña lobo (<em>Lycosa erythrognatha</em>) y la Avispa San Jorge.</p>
+      </article>
+
+      <article id="clip-flora" class="clip" data-start="24" data-duration="7" data-track-index="4">
+        <div class="clip-head">
+          <div class="eyebrow">Flora · Bosque Nativo y Epífitas</div>
+          <span class="clip-num">05</span>
+        </div>
+        <h2>Bosque nativo y <em>formas de vida</em></h2>
+        <p><strong>Lapacho rosa</strong> (NT), <strong>Jacarandá</strong> (VU), Tipa blanca, Ceibo, Chal Chal, Laurel del cerro, arbustos espinosos, herbáceas, helechos y orquídeas epífitas (<em>Gomesa bifolia</em>).</p>
+      </article>
+
+      <article id="clip-conservacion" class="clip" data-start="31" data-duration="5" data-track-index="5">
+        <div class="clip-head">
+          <div class="eyebrow">Compromiso · Estado UICN</div>
+          <span class="clip-num">06</span>
+        </div>
+        <h2>Preservar el <em>Cerro Varnet</em></h2>
+        <p>Los árboles regulan el microclima, protegen las nacientes de agua y sostienen la fauna nativa. Hacé clic en cualquier baliza 3D o arrastrá el cerro para explorar cada ficha.</p>
+      </article>
+    </section>
+
+    <!-- Panel Izquierdo: Atlas Taxonómico -->
+    <aside id="atlas-drawer" class="atlas-drawer interactive-only" aria-label="Atlas de especies">
+      <div class="atlas-header">
+        <h3>Atlas de Biodiversidad</h3>
+        <button id="btn-close-atlas" class="card-close" style="position:static" aria-label="Cerrar atlas">×</button>
+      </div>
+      <input id="atlas-search" class="atlas-search" type="search" placeholder="Buscar especie, nombre científico o UICN..." />
+      <div id="atlas-list" class="atlas-list"></div>
+    </aside>
+
+    <!-- Panel Derecho: Ficha Científica de Especie -->
+    <aside id="species-card" class="species-card interactive-only" aria-label="Ficha de especie">
+      <div class="card-hero">
+        <img id="card-img" src="" alt="" />
+        <span id="card-iucn" class="card-iucn-badge"></span>
+        <button id="btn-close-card" class="card-close" aria-label="Cerrar ficha">×</button>
+        <span id="card-credit" class="card-credit"></span>
+      </div>
+      <div class="card-body">
+        <div id="card-group" class="card-group"></div>
+        <h2 id="card-title" class="card-title"></h2>
+        <div id="card-sci" class="card-sci"></div>
+        <div class="card-meta-grid">
+          <div class="meta-box">
+            <span>Estrato / Hábitat</span>
+            <strong id="card-stratum"></strong>
+          </div>
+          <div class="meta-box">
+            <span>Actividad / Dispersión</span>
+            <strong id="card-activity"></strong>
+          </div>
+        </div>
+        <p id="card-desc" class="card-desc"></p>
+        <div id="card-tags" class="card-tags"></div>
+      </div>
+      <div class="card-nav">
+        <button id="btn-prev-species" class="btn btn--ghost">← Anterior</button>
+        <button id="btn-next-species" class="btn btn--ghost">Siguiente →</button>
+      </div>
+    </aside>
+
+    <!-- Barra Inferior: Timeline Interactivo HyperFrames -->
+    <footer class="hf-timeline-bar interactive-only">
+      <div class="hf-controls-row">
+        <button id="btn-play" class="play-btn" title="Reproducir / Pausar (Espacio)">❚❚</button>
+        <div class="timecode" id="timecode">00:00.00 <span>/ 00:36.00 · F0000</span></div>
+        <div class="scrubber-wrap" id="scrubber-wrap" role="slider" aria-label="Línea de tiempo HyperFrames" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0">
+          <div class="scrubber-track">
+            <div class="scrubber-fill" id="scrubber-fill">
+              <div class="scrubber-thumb"></div>
+            </div>
+            <div class="chapter-ticks" id="chapter-ticks"></div>
+          </div>
+        </div>
+      </div>
+      <div class="chapters-row">
+        <div class="chapter-pills" id="chapter-pills"></div>
+        <label class="sun-control" title="Ajustar iluminación natural">
+          <span>Luz</span>
+          <input id="sun-slider" type="range" min="0.1" max="0.95" step="0.01" value="0.35" />
+          <span id="sun-label">Mañana</span>
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

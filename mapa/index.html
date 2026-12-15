@@ -4,16 +4,64 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1b4332" />
-  <title>Cerro Varnet 3D — Reserva Natural Privada · Atlas de Biodiversidad</title>
+  <title>Cerro Varnet 3D — Mapa Oficial de la Reserva · Biodiversidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .landmark-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(27, 67, 50, 0.88);
+      color: #f4f7f5;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid rgba(183, 228, 199, 0.45);
+      box-shadow: 0 4px 12px rgba(8, 28, 21, 0.22);
+      white-space: nowrap;
+      z-index: 4;
+    }
+    .trail-legend {
+      position: absolute;
+      bottom: 112px;
+      right: 20px;
+      z-index: 13;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: 0 3px 12px rgba(8, 28, 21, 0.08);
+    }
+    .trail-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .trail-line-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+  </style>
 
-  <!-- GSAP 3 para timeline determinístico compatible con HyperFrames -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
-  <!-- Three.js ESM Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -24,23 +72,20 @@
   </script>
 </head>
 <body>
-  <!-- Composición raíz HyperFrames (1920x1080, 36s, determinística vía hf-seek) -->
   <div id="root"
-       data-composition-id="cerro-varnet-biodiversidad"
+       data-composition-id="cerro-varnet-mapa-reserva"
        data-start="0"
        data-duration="36"
        data-width="1920"
        data-height="1080"
        data-fps="30">
 
-    <!-- Escena Three.js sobre fondo blanco editorial -->
     <canvas id="webgl-canvas"></canvas>
     <div class="vignette"></div>
-
-    <!-- Capa de etiquetas 3D proyectadas (interactivas) -->
+    <div id="landmarks-layer" style="position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;"></div>
     <div id="markers-layer"></div>
 
-    <!-- Barra Superior estilo cerrovarnet.com.ar -->
+    <!-- Barra Superior con selector de versiones -->
     <header class="top-bar">
       <div class="brand-pill">
         <div class="brand-emblem" aria-hidden="true">
@@ -50,15 +95,15 @@
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-kicker">Reserva Natural Privada · Vaqueros, Salta</span>
-          <h1>Cerro Varnet · <em>Biodiversidad 3D</em></h1>
+          <span class="brand-kicker">Reserva Natural Privada · Mapa Oficial</span>
+          <h1>Cerro Varnet · <em>Mapa 3D</em></h1>
         </div>
         <span class="hf-badge">HYPERFRAMES</span>
       </div>
 
       <div class="controls-group interactive-only">
-        <a href="index.html" class="btn active" style="text-decoration:none" title="Versión A: Maqueta escultórica 3D">Maqueta 3D</a>
-        <a href="mapa-reserva.html" class="btn" style="text-decoration:none" title="Versión B: Mapa satelital oficial de la reserva con senderos">Mapa Reserva</a>
+        <a href="maqueta-3d.html" class="btn" style="text-decoration:none" title="Versión A: Maqueta escultórica 3D">Maqueta 3D</a>
+        <a href="index.html" class="btn active" style="text-decoration:none" title="Versión B: Mapa satelital oficial de la reserva con senderos">Mapa Reserva</a>
         <button id="btn-atlas" class="btn" title="Abrir listado completo de especies">
           Atlas (<span id="species-count">29</span>)
         </button>
@@ -79,75 +124,77 @@
       <button class="filter-chip" data-filter="threatened"><span class="swatch" style="background:#dc2626"></span>Amenazadas UICN</button>
     </nav>
 
-    <!-- Clips Narrativos HyperFrames (sincronizados por data-start / data-duration) -->
+    <!-- Leyenda de Senderos Oficiales -->
+    <div class="trail-legend interactive-only">
+      <span><i class="trail-line-swatch" style="background:#1b4332"></i>Límite Reserva</span>
+      <span><i class="trail-line-swatch" style="background:#dc2626"></i>Sendero Águila Poma</span>
+      <span><i class="trail-line-swatch" style="background:#0284c7"></i>Pino Solitario</span>
+      <span><i class="trail-line-swatch" style="background:#d97706"></i>Circuito Serrano</span>
+    </div>
+
+    <!-- Clips Narrativos HyperFrames -->
     <section class="story-stage" aria-label="Capítulos del Informe">
       <article id="clip-intro" class="clip" data-start="0" data-duration="6" data-track-index="0">
         <div class="clip-head">
-          <div class="eyebrow">Vaqueros · Salta · Km 1614</div>
+          <div class="eyebrow">Mapa Georreferenciado · Vaqueros, Salta</div>
           <span class="clip-num">01</span>
         </div>
-        <h2>Biodiversidad del <em>Cerro Varnet</em></h2>
-        <p>Dos jornadas de relevamiento en marzo de 2022 junto al Río La Caldera por Dra. Carolina B. Trigo y Cintia M. Carral: fauna y flora de transición entre Yungas y Monte.</p>
+        <h2>Reserva Natural <em>Cerro Varnet</em></h2>
+        <p>Ortofoto satelital con el perímetro real de la reserva, senderos oficiales (Águila Poma, Pino Solitario, Circuito Serrano), cascada y las 29 especies relevadas en marzo 2022.</p>
         <div class="clip-stats">
           <div class="stat-item"><span class="stat-val">50+</span><span class="stat-lbl">Taxones</span></div>
-          <div class="stat-item"><span class="stat-val">12</span><span class="stat-lbl">Aves</span></div>
-          <div class="stat-item"><span class="stat-val">13</span><span class="stat-lbl">Árboles</span></div>
-          <div class="stat-item"><span class="stat-val" style="color:#dc2626">4</span><span class="stat-lbl">En Riesgo UICN</span></div>
+          <div class="stat-item"><span class="stat-val">7</span><span class="stat-lbl">Trazas GPS</span></div>
+          <div class="stat-item"><span class="stat-val">10</span><span class="stat-lbl">Hitos</span></div>
         </div>
       </article>
 
       <article id="clip-aves" class="clip" data-start="6" data-duration="7" data-track-index="1">
         <div class="clip-head">
-          <div class="eyebrow">Fauna · Dosel y Cumbres</div>
+          <div class="eyebrow">Sendero Águila Poma &amp; Zona Pavas</div>
           <span class="clip-num">02</span>
         </div>
         <h2>12 especies de <em>aves avistadas</em></h2>
-        <p>Polinizadores, frugívoros dispersores de semillas (Chal Chal) y rapaces de bosque nuboso como el <strong>Águila Poma</strong> (<em>Spizaetus isidori</em>), En Peligro (EN).</p>
-        <div class="clip-stats">
-          <div class="stat-item"><span class="stat-val" style="color:#dc2626">1 EN</span><span class="stat-lbl">Águila Poma</span></div>
-          <div class="stat-item"><span class="stat-val" style="color:#2d6a4f">10 LC</span><span class="stat-lbl">Preoc. Menor</span></div>
-          <div class="stat-item"><span class="stat-val">1000+</span><span class="stat-lbl">Aves en Arg.</span></div>
-        </div>
+        <p>Ubicadas en sus sectores reales de avistaje: <strong>Pava de Monte</strong> en Zona Pavas y <strong>Águila Poma</strong> (<em>Spizaetus isidori</em>, EN) planeando sobre su sendero y el Mirador del Pino Solitario.</p>
       </article>
 
       <article id="clip-mamiferos" class="clip" data-start="13" data-duration="6" data-track-index="2">
         <div class="clip-head">
-          <div class="eyebrow">Fauna · Sotobosque y Quebradas</div>
+          <div class="eyebrow">Zona Corzuela &amp; Zona Liebres</div>
           <span class="clip-num">03</span>
         </div>
-        <h2>Mamíferos nativos y <em>endémicos</em></h2>
-        <p>Grupos jerárquicos de <strong>Pecarí de collar</strong> (<em>Pecari tajacu</em>) activos al crepúsculo, colonias de <strong>Cuyes</strong> (<em>Galea musteloides</em>) y el <strong>Zorro</strong> (<em>Lycalopex</em>).</p>
+        <h2>Mamíferos del <em>sotobosque</em></h2>
+        <p><strong>Pecarí de collar</strong> (<em>Pecari tajacu</em>), colonias de <strong>Cuyes</strong> endémicos y <strong>Zorro</strong> (<em>Lycalopex</em>) en torno a los corredores de fauna de la reserva.</p>
       </article>
 
       <article id="clip-artropodos" class="clip" data-start="19" data-duration="5" data-track-index="3">
         <div class="clip-head">
-          <div class="eyebrow">Fauna · Microhábitats Terrestres</div>
+          <div class="eyebrow">Acuífero Colgante &amp; Quebradas</div>
           <span class="clip-num">04</span>
         </div>
         <h2>Artrópodos e <em>indicadores</em></h2>
-        <p>Presencia de la <strong>Tarántula argentina</strong> (<em>Grammostola vachoni</em>), endémica en estado Vulnerable (VU), junto a la Araña lobo (<em>Lycosa erythrognatha</em>) y la Avispa San Jorge.</p>
+        <p><strong>Tarántula argentina</strong> (<em>Grammostola vachoni</em>, VU), Araña lobo y Avispa San Jorge relevados en los suelos rocosos y senderos bajos.</p>
       </article>
 
       <article id="clip-flora" class="clip" data-start="24" data-duration="7" data-track-index="4">
         <div class="clip-head">
-          <div class="eyebrow">Flora · Bosque Nativo y Epífitas</div>
+          <div class="eyebrow">Zona Lapachos &amp; Bosque Montano</div>
           <span class="clip-num">05</span>
         </div>
-        <h2>Bosque nativo y <em>formas de vida</em></h2>
-        <p><strong>Lapacho rosa</strong> (NT), <strong>Jacarandá</strong> (VU), Tipa blanca, Ceibo, Chal Chal, Laurel del cerro, arbustos espinosos, herbáceas, helechos y orquídeas epífitas (<em>Gomesa bifolia</em>).</p>
+        <h2>Flora nativa y <em>Zona Lapachos</em></h2>
+        <p><strong>Lapacho rosa</strong> (NT) en su sector emblemático, <strong>Jacarandá</strong> (VU), Tipa blanca, Ceibo, Chal Chal, Laurel del cerro y orquídeas epífitas.</p>
       </article>
 
       <article id="clip-conservacion" class="clip" data-start="31" data-duration="5" data-track-index="5">
         <div class="clip-head">
-          <div class="eyebrow">Compromiso · Estado UICN</div>
+          <div class="eyebrow">Compromiso · Conservación UICN</div>
           <span class="clip-num">06</span>
         </div>
         <h2>Preservar el <em>Cerro Varnet</em></h2>
-        <p>Los árboles regulan el microclima, protegen las nacientes de agua y sostienen la fauna nativa. Hacé clic en cualquier baliza 3D o arrastrá el cerro para explorar cada ficha.</p>
+        <p>Arrastrá el mapa 3D o hacé clic en cualquier especie para abrir su ficha científica y recorrer la reserva desde la Entrada Principal hasta la Cascada.</p>
       </article>
     </section>
 
-    <!-- Panel Izquierdo: Atlas Taxonómico -->
+    <!-- Atlas Drawer -->
     <aside id="atlas-drawer" class="atlas-drawer interactive-only" aria-label="Atlas de especies">
       <div class="atlas-header">
         <h3>Atlas de Biodiversidad</h3>
@@ -157,7 +204,7 @@
       <div id="atlas-list" class="atlas-list"></div>
     </aside>
 
-    <!-- Panel Derecho: Ficha Científica de Especie -->
+    <!-- Ficha Científica -->
     <aside id="species-card" class="species-card interactive-only" aria-label="Ficha de especie">
       <div class="card-hero">
         <img id="card-img" src="" alt="" />
@@ -188,7 +235,7 @@
       </div>
     </aside>
 
-    <!-- Barra Inferior: Timeline Interactivo HyperFrames -->
+    <!-- Timeline Interactivo HyperFrames -->
     <footer class="hf-timeline-bar interactive-only">
       <div class="hf-controls-row">
         <button id="btn-play" class="play-btn" title="Reproducir / Pausar (Espacio)">❚❚</button>
@@ -204,7 +251,7 @@
       </div>
       <div class="chapters-row">
         <div class="chapter-pills" id="chapter-pills"></div>
-        <label class="sun-control" title="Ajustar iluminación natural">
+        <label class="sun-control" title="Ajustar iluminación">
           <span>Luz</span>
           <input id="sun-slider" type="range" min="0.1" max="0.95" step="0.01" value="0.35" />
           <span id="sun-label">Mañana</span>
@@ -213,6 +260,6 @@
     </footer>
   </div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app-mapa.js"></script>
 </body>
 </html>

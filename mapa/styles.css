@@ -1150,3 +1150,8 @@ body.hf-render-mode .interactive-only {
   .brand-logo img { height: 34px; }
   .brand-logo + .brand-text { padding-left: 9px; }
 }
+
+/* Cita de la fuente del informe en el cartel */
+.clip p.clip-source { margin-top: 8px; font-size: 11px; line-height: 1.45; color: var(--muted); opacity: .85; }
+.clip p.clip-source strong { color: var(--leaf); font-weight: 700; }
+.clip p.clip-source cite { font-style: italic; }

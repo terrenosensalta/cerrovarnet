@@ -1137,3 +1137,16 @@ body.hf-render-mode .interactive-only {
 .btn-home svg { margin-right: -2px; }
 .btn-home + .btn { position: relative; margin-left: 7px; }
 .btn-home + .btn::before { content: ''; position: absolute; left: -6px; top: 22%; bottom: 22%; width: 1px; background: var(--line); }
+
+/* Logo original de la reserva en el encabezado */
+.brand-pill:has(.brand-logo) { padding-top: 4px; padding-bottom: 4px; }
+.brand-pill .hf-badge { display: none; }
+.brand-logo { display: block; flex-shrink: 0; padding: 0 0 0 6px; }
+.brand-logo img { display: block; height: 44px; width: auto; }
+.brand-logo + .brand-text .brand-kicker { white-space: nowrap; }
+.brand-logo + .brand-text { padding-left: 12px; border-left: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .brand-logo { padding-left: 4px; }
+  .brand-logo img { height: 34px; }
+  .brand-logo + .brand-text { padding-left: 9px; }
+}
